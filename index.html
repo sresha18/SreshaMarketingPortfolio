@@ -1277,6 +1277,130 @@
   .contact .topic-reply{ font-family:'EB Garamond', Georgia, serif; font-size: 21px; color: #E4DCCB; margin: 16px auto 0; min-height: 1.5em; max-width:none; }
   @media (prefers-reduced-motion: reduce){ .spark{ animation:none; } .topic-chip, .topic-chip:hover{ transition:none; transform:none; } }
   @media (max-width: 640px){ .spark.s3{ display:none; } .spark.s2{ right: 6%; top: 8%; font-size: 28px; } .spark.s1{ left: 5%; top: 30%; } }
+
+  /* WORK: flip-through book */
+  .work.mode-list .masthead{ padding: 40px 0 18px; margin-bottom: 0; }
+  .work.mode-list .masthead .section-title{ font-size: clamp(24px, 3.4vw, 36px); margin-bottom: 6px; }
+  .work.mode-list .masthead .section-sub{ font-size: clamp(17px, 2vw, 21px); max-width: 52em; }
+  .work.mode-list .tile-grid{ display:none !important; }
+  .work.mode-detail .book-desk{ display:none; }
+  .book-desk{ background: var(--lux-bg); box-shadow: 0 0 0 100vmax var(--lux-bg); clip-path: inset(0 -100vmax); padding: 8px 0 56px; position: relative; color: var(--lux-ivory); }
+  .book-stage{ position:relative; display:flex; flex-direction:column; align-items:center; gap: 18px; padding-top: 14px; }
+  .book-stage::before{ content:""; position:absolute; left:50%; top: 36%; width: min(1100px, 100%); height: 70%; transform: translate(-50%,-50%); background: radial-gradient(ellipse at center, rgba(201,169,106,.16), transparent 62%); pointer-events:none; }
+
+  .book{
+    --pw: min(470px, calc((100vw - 72px) / 2));
+    --ph: min(calc(var(--pw) * 1.34), max(520px, calc(100vh - 290px)));
+    --u: calc(var(--pw) / 100);
+    --t: max(14px, min(17px, calc(var(--u) * 3.4)));
+    position:relative; z-index:0; width: calc(var(--pw) * 2); height: var(--ph);
+    perspective: 2600px; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+    transition: transform .9s cubic-bezier(.45,.05,.25,1);
+  }
+  .book.at-start{ transform: translateX(calc(var(--pw) * -0.5)); }
+  .book.single{ --pw: min(430px, calc(100vw - 36px)); --ph: min(calc(var(--pw) * 1.9), 76vh); --u: calc(var(--pw) / 72); width: var(--pw); }
+  .book.no-anim, .book.no-anim *{ transition: none !important; }
+
+  .book .base{ position:absolute; top:-7px; bottom:-7px; background:#17130B; border:1px solid var(--lux-gold-line); z-index:0; transition: opacity .5s ease; box-shadow: 0 34px 50px -18px rgba(0,0,0,.7); }
+  .book .base.l{ right:50%; width: calc(50% + 7px); border-radius: 12px 4px 4px 12px; }
+  .book .base.r{ left:50%; width: calc(50% + 7px); border-radius: 4px 12px 12px 4px; display:flex; align-items:center; justify-content:center; }
+  .book .base.r span{ font-family:'Cormorant Garamond', Georgia, serif; font-style: italic; color: var(--lux-gold); font-size: 20px; opacity:.85; padding: 0 10%; text-align:center; }
+  .book.at-start .base.l{ opacity:0; }
+  .book.single .base.l{ display:none; }
+  .book.single .base.r{ left:-7px; width: calc(100% + 14px); border-radius: 12px; }
+  .book.single .base.r span{ display:none; }
+
+  .leaf{ position:absolute; top:0; left:50%; width:50%; height:100%; transform-origin: left center; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.45,.05,.25,1); }
+  .leaf.flipped{ transform: rotateY(-180deg); }
+  .leaf.turning{ z-index: 999 !important; }
+  .book.single .leaf{ left:0; width:100%; }
+  .book.single .leaf.flipped{ visibility:hidden; transition: transform .9s cubic-bezier(.45,.05,.25,1), visibility 0s linear .9s; }
+  .face{ position:absolute; inset:0; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; background: #F6F0E2; font-size: var(--t); color:#1B1812; }
+  .face.front{ border-radius: 3px 12px 12px 3px; }
+  .face.back{ transform: rotateY(180deg); border-radius: 12px 3px 3px 12px; }
+  .face::after{ content:""; position:absolute; inset:0; pointer-events:none; }
+  .face.front::after{ background: linear-gradient(90deg, rgba(40,30,10,.26), rgba(40,30,10,0) 9%); }
+  .face.back::after{ background: linear-gradient(270deg, rgba(40,30,10,.26), rgba(40,30,10,0) 9%); }
+  .face.blank{ background: #EFE8D6; }
+  .leaf.turning .face{ box-shadow: 0 0 46px rgba(0,0,0,.28); }
+  .book.single .face.front::after{ background: linear-gradient(90deg, rgba(40,30,10,.2), rgba(40,30,10,0) 6%); }
+
+  .pg{ position:absolute; inset:0; display:flex; flex-direction:column; padding: calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 9); }
+  .pg-paper, .pg-detail{ overflow-y:auto; scrollbar-width: thin; background: #F6F0E2; }
+  .pg-h{ font-family:'Pacifico', cursive; font-size: calc(var(--u) * 8); line-height:1.25; color:#1B1812; margin: 0 0 calc(var(--u) * 2.4); }
+  .pg-p{ font-family:'EB Garamond', Georgia, serif; font-size: 1.12em; line-height: 1.5; margin: 0 0 .8em; color:#2B261C; }
+  .pg-note{ margin-top:auto; font-size:.74em; line-height:1.5; color:#6B6250; border-top: 1px solid rgba(15,14,12,.16); padding-top: .9em; }
+  .pg-paper, .pg-detail{ padding-bottom: calc(var(--u) * 12); }
+  .folio{ position:absolute; bottom: calc(var(--u) * 3.6); font-size:.72em; letter-spacing:.12em; color:#8C7440; font-weight:600; }
+  .folio.l{ left: calc(var(--u) * 8); } .folio.r{ right: calc(var(--u) * 8); }
+
+  .pg-cover{ align-items:center; justify-content:center; text-align:center; gap: calc(var(--u) * 3); background: radial-gradient(ellipse at 30% 20%, #241E13, #0F0E0C 70%); color: var(--lux-ivory); }
+  .pg-cover::before{ content:""; position:absolute; inset: calc(var(--u) * 4); border: 1px solid var(--lux-gold); border-radius: 4px 10px 10px 4px; opacity:.7; pointer-events:none; }
+  .pg-cover::after{ content:""; position:absolute; inset: calc(var(--u) * 5.2); border: 1px solid var(--lux-gold-line); border-radius: 3px 8px 8px 3px; pointer-events:none; }
+  .cv-eyebrow{ font-family:'Playfair Display', Georgia, serif; letter-spacing:.28em; text-transform:uppercase; font-size:.78em; color: var(--lux-soft); }
+  .cv-title{ font-family:'Pacifico', cursive; font-size: calc(var(--u) * 12); line-height:1.15; color: var(--lux-gold); }
+  .cv-rule{ width: 34%; height:1px; background: var(--lux-gold); opacity:.7; }
+  .cv-sub{ font-family:'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.5em; color: var(--lux-ivory); }
+  .cv-sub2{ font-size:.78em; letter-spacing:.08em; color: var(--lux-soft); }
+  .cv-open{ margin-top: calc(var(--u) * 4); font: inherit; font-weight:700; font-size:.92em; color:#17130B; background: var(--lux-gold); border:0; border-radius:999px; padding: .8em 1.6em; min-height:44px; cursor:pointer; position:relative; z-index:2; transition: transform .2s ease; }
+  .cv-open:hover{ transform: translateY(-2px); }
+
+  .toc{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; flex:1; justify-content:space-between; }
+  .toc-row{ all: unset; box-sizing:border-box; width:100%; display:flex; align-items:baseline; gap:.6em; padding: .1em 0; cursor:pointer; font-family:'EB Garamond', Georgia, serif; font-size: 1em; color:#1B1812; }
+  .toc-row:hover .toc-b, .toc-row:focus-visible .toc-b{ color:#8C7440; }
+  .toc-row:focus-visible{ outline: 2px solid #8C7440; outline-offset: 2px; }
+  .toc-n{ font-family:'Inter', system-ui, sans-serif; font-size:.68em; font-weight:700; color:#8C7440; width: 1.8em; }
+  .toc-b{ font-weight:600; }
+  .toc-dots{ flex:1; border-bottom: 1px dotted rgba(15,14,12,.35); transform: translateY(-.25em); min-width: 1em; }
+  .toc-t{ font-family:'Inter', system-ui, sans-serif; font-size:.64em; letter-spacing:.06em; text-transform:uppercase; color:#6B6250; }
+
+  .book.single .toc-t{ display:none; }
+  .book.single .toc-row{ white-space:nowrap; }
+  .pg-hero{ justify-content:space-between; }
+  .hero-top{ display:flex; justify-content:space-between; gap:12px; align-items:baseline; font-size:.74em; letter-spacing:.16em; text-transform:uppercase; font-weight:700; }
+  .hero-title{ font-size: calc(var(--u) * 10.5); line-height:1.06; margin: auto 0; overflow-wrap: break-word; }
+  .hero-brand{ font-size: 1.05em; font-weight:600; line-height:1.35; }
+  .hero-spec{ margin-top:.9em; padding-top:.8em; border-top: 1px solid currentColor; font-size:.72em; letter-spacing:.04em; opacity:.8; }
+
+  .pg-detail{ padding-top: calc(var(--u) * 10); }
+  .pg-detail .band{ position:absolute; left:0; right:0; top:0; height: calc(var(--u) * 2.4); }
+  .dt-kicker{ font-size:.72em; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#8C7440; margin:0 0 .9em; }
+  .dt-desc{ font-family:'EB Garamond', Georgia, serif; font-size: 1.12em; line-height:1.5; color:#2B261C; margin: 0 0 1em; }
+  .dt-tags{ list-style:none; display:flex; flex-wrap:wrap; gap:.45em; margin:0 0 1.1em; padding:0; }
+  .dt-tags li{ font-size:.7em; font-weight:600; border:1px solid rgba(15,14,12,.22); border-radius:999px; padding:.28em .8em; color:#3A3326; }
+  .dt-stats{ display:grid; grid-template-columns: repeat(3, 1fr); gap:.7em; margin: 0 0 1.2em; padding: .9em 0; border-top:1px solid rgba(15,14,12,.14); border-bottom:1px solid rgba(15,14,12,.14); }
+  .dt-stats b{ display:block; font-family:'Playfair Display', Georgia, serif; font-size:1.7em; line-height:1.1; color:#1B1812; }
+  .dt-stats span{ display:block; font-size:.66em; line-height:1.35; color:#6B6250; margin-top:.25em; }
+  .dt-actions{ margin-top:auto; display:flex; flex-direction:column; gap:.6em; align-items:stretch; }
+  .dt-open, .dt-try{ display:flex; align-items:center; justify-content:center; text-align:center; min-height:44px; padding:.7em 1em; border-radius:999px; font-weight:700; font-size:.88em; text-decoration:none; }
+  .dt-open{ background: var(--lux-bg); color: var(--lux-gold); }
+  .dt-open:hover{ background:#000; }
+  .dt-try{ border:1px solid rgba(15,14,12,.3); color:#1B1812; background:transparent; }
+  .dt-try:hover{ border-color:#8C7440; color:#8C7440; }
+
+  .cl-btns{ margin-top:auto; display:flex; flex-direction:column; gap:.6em; }
+  .cl-btns a, .cl-btns button{ all: unset; box-sizing:border-box; display:flex; align-items:center; justify-content:center; min-height:44px; padding:.7em 1em; border-radius:999px; font-weight:700; font-size:.88em; cursor:pointer; text-align:center; }
+  .cl-btns a{ background: var(--lux-bg); color: var(--lux-gold); }
+  .cl-btns button{ border:1px solid rgba(15,14,12,.3); color:#1B1812; }
+  .cl-btns a:focus-visible, .cl-btns button:focus-visible, .dt-open:focus-visible, .dt-try:focus-visible, .cv-open:focus-visible{ outline: 3px solid #8C7440; outline-offset: 3px; }
+
+  .book-controls{ display:flex; align-items:center; justify-content:center; gap: 18px; position:relative; width:100%; max-width: 640px; }
+  .bk-btn{ flex:0 0 52px; width:52px; height:52px; border-radius:50%; border:1px solid var(--lux-gold); background: rgba(201,169,106,.08); color: var(--lux-gold); font-size:22px; cursor:pointer; transition: background .2s ease, transform .2s ease; display:inline-flex; align-items:center; justify-content:center; font-family: inherit; }
+  .bk-btn:hover:not(:disabled){ background: var(--lux-gold); color:#17130B; transform: scale(1.06); }
+  .bk-btn:disabled{ opacity:.3; cursor:default; }
+  .bk-mid{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; }
+  .bk-pos{ font-family:'Playfair Display', Georgia, serif; font-size:18px; color: var(--lux-ivory); }
+  .bk-toc{ font: inherit; font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color: var(--lux-gold); background:none; border:0; padding:6px 10px; min-height:32px; cursor:pointer; text-decoration: underline; text-underline-offset: 4px; }
+  .book-hint{ font-size:13px; color: var(--lux-soft); margin:0; text-align:center; }
+  .book-desk .filter-bar{ position:static; background:transparent; border:0; backdrop-filter:none; margin: 14px auto 0; padding: 0 12px; max-width: 980px; width:100%; }
+  .book-desk .filter-label{ color: var(--lux-soft); justify-content:center; gap:16px; }
+  .book-desk .filter-row{ justify-content:center; flex-wrap:wrap; overflow:visible; }
+  .book-desk .filter-btn{ background: transparent; border-color: var(--lux-gold-line); color: var(--lux-ivory); }
+  .book-desk .filter-btn:hover{ border-color: var(--lux-gold); color: var(--lux-gold); }
+  .book-desk .filter-btn.active{ background: var(--lux-gold); border-color: var(--lux-gold); color:#17130B; }
+  .book-desk a:focus-visible, .book-desk button:focus-visible{ outline: 3px solid var(--lux-gold); outline-offset: 3px; }
+  @media (max-width: 900px){ .work.mode-list .masthead{ padding: 40px 0 22px; } .book-desk .filter-row{ flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; } .bk-btn{ flex-basis:48px; width:48px; height:48px; } }
+  @media (prefers-reduced-motion: reduce){ .book, .leaf, .book .base{ transition-duration: .01ms !important; } .book.single .leaf.flipped{ transition: none; } }
 </style>
 </head>
 <body>
@@ -1370,7 +1494,7 @@
 <section id="work" class="work reveal">
   <div class="masthead">
     <h2 class="section-title">Fourteen brands, fourteen different problems</h2>
-    <p class="section-sub">Independent spec campaigns built to show how I think, not real client work, each with a different set of deliverables. Pick one to open the full campaign.</p>
+    <p class="section-sub">Independent spec campaigns built to show how I think, not real client work, each with a different set of deliverables. Flip through the book, then open any campaign for the full plan.</p>
   </div>
 
   <div class="filter-bar" id="filterBar">
@@ -2221,40 +2345,226 @@
     if(!work || !cards.length) { if(window.__route) window.__route(); return; }
     const labels = { Brand:'Brand marketing', Product:'Product marketing', Performance:'Performance marketing', GTM:'Go-to-market', Growth:'Growth marketing', Cultural:'Cultural marketing', Influencer:'Influencer marketing' };
 
-    // Build tiles from the existing cards so content lives in one place
-    const grid = document.createElement('div');
-    grid.className = 'tile-grid'; grid.id = 'tileGrid';
-    const tiles = cards.map(card => {
+    // Book: every campaign becomes a spread you can flip through
+    const FLIP_MS = 900;
+    const h = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
+    const pad2 = n => String(n + 1).padStart(2, '0');
+    const typeName = t => ({ GTM:'Go-to-market' }[t] || t);
+    const info = cards.map(card => {
       const cs = getComputedStyle(card);
       const h3 = card.querySelector('h3'), kick = card.querySelector('.kicker'), desc = card.querySelector('p.desc');
-      const brand = (kick ? kick.textContent.split('·')[0] : '').trim();
-      const a = document.createElement('a');
-      a.className = 'tile'; a.href = '#' + card.id; a.dataset.type = card.dataset.type;
-      a.style.background = cs.backgroundImage !== 'none' ? cs.backgroundImage : cs.backgroundColor;
-      a.style.color = getComputedStyle(h3).color;
-      a.style.borderColor = cs.borderTopColor;
-      const kc = kick ? getComputedStyle(kick).color : 'currentColor';
-      const dc = desc ? getComputedStyle(desc).color : 'currentColor';
-      a.innerHTML = '<span class="tile-type"></span><span class="tile-brand"></span><span class="tile-title"></span><span class="tile-desc"></span><span class="tile-cta">View campaign</span>';
-      a.querySelector('.tile-type').textContent = labels[card.dataset.type] || card.dataset.type;
-      a.querySelector('.tile-type').style.color = kc;
-      a.querySelector('.tile-brand').textContent = brand;
-      a.querySelector('.tile-title').textContent = h3.textContent;
-      const hs = getComputedStyle(h3), tt = a.querySelector('.tile-title');
-      tt.style.setProperty('font-family', hs.fontFamily, 'important');
-      tt.style.setProperty('font-style', hs.fontStyle, 'important');
-      tt.style.setProperty('font-weight', hs.fontWeight, 'important');
-      tt.style.setProperty('text-transform', hs.textTransform, 'important');
-      tt.style.setProperty('letter-spacing', hs.letterSpacing, 'important');
-      tt.style.setProperty('line-height', '1.1', 'important');
-      a.querySelector('.tile-desc').textContent = desc ? desc.textContent : '';
-      a.querySelector('.tile-desc').style.color = dc;
-      a.querySelector('.tile-cta').style.color = kc;
-      grid.appendChild(a);
-      return a;
+      const hs = getComputedStyle(h3);
+      const kp = (kick ? kick.textContent : '').split('·').map(s => s.trim());
+      const prim = card.querySelector('.case-actions .case-btn');
+      return {
+        id: card.id, type: card.dataset.type,
+        brand: kp[0] || '', product: kp[1] || '', kicker: kick ? kick.textContent.trim() : '',
+        title: h3.textContent.trim(), desc: desc ? desc.textContent.trim() : '',
+        tags: [...card.querySelectorAll('.case-tags span')].map(s => s.textContent.trim()),
+        stats: [...card.querySelectorAll('.case-stats .stat')].slice(0, 3).map(s => ({ n: s.querySelector('.num').textContent.trim(), l: s.querySelector('.label').textContent.trim() })),
+        tryHref: prim ? prim.getAttribute('href') : '', tryText: prim ? prim.textContent.trim() : '',
+        bg: cs.backgroundImage !== 'none' ? cs.backgroundImage : cs.backgroundColor,
+        ink: hs.color, kc: kick ? getComputedStyle(kick).color : hs.color,
+        font: hs.fontFamily, fstyle: hs.fontStyle, fweight: hs.fontWeight, ftrans: hs.textTransform, fls: hs.letterSpacing
+      };
     });
+
+    const desk = h('div', 'book-desk'); desk.id = 'bookDesk';
+    desk.innerHTML =
+      '<div class="book-stage">' +
+        '<div class="book" id="book" role="group" aria-label="Campaign book"><div class="base l"></div><div class="base r"><span>Sresha Rajesh · Marketing portfolio</span></div></div>' +
+        '<div class="book-controls">' +
+          '<button type="button" class="bk-btn" id="bkPrev" aria-label="Previous page">←</button>' +
+          '<div class="bk-mid"><span class="bk-pos" id="bkPos" aria-live="polite"></span><button type="button" class="bk-toc" id="bkToc">Contents</button></div>' +
+          '<button type="button" class="bk-btn" id="bkNext" aria-label="Next page">→</button>' +
+        '</div>' +
+        '<p class="book-hint">Turn pages with the arrows, a swipe, or the arrow keys.</p>' +
+      '</div>';
+    const book = desk.querySelector('#book'), posEl = desk.querySelector('#bkPos');
+    const prevBtn = desk.querySelector('#bkPrev'), nextBtn = desk.querySelector('#bkNext');
+    desk.append(document.getElementById('filterBar'));
+
+    let list = [], pagesArr = [], leaves = [], pos = 0, single = false, walker = null, L = 0, maxPos = 0, filter = 'all';
+    const mq = window.matchMedia('(max-width: 900px)');
+    const campaignPos = i => single ? 3 + 2 * i : 2 + i;
+    const tocPos = () => single ? 2 : 1;
+
+    function folio(idx){ return h('span', 'folio ' + (idx % 2 ? 'l' : 'r'), String(idx)); }
+    function pgCover(n){
+      const e = h('div', 'pg pg-cover');
+      const b = h('button', 'cv-open', 'Open the book'); b.type = 'button'; b.addEventListener('click', () => goTo(pos + 1));
+      e.append(h('span', 'cv-eyebrow', 'Sresha Rajesh'), h('span', 'cv-title', 'Campaign Book'), h('span', 'cv-rule'), h('span', 'cv-sub', n + ' spec campaign' + (n === 1 ? '' : 's')), h('span', 'cv-sub2', 'Brand · Product · Growth · and more'), b);
+      return e;
+    }
+    function pgIntro(idx){
+      const e = h('div', 'pg pg-paper');
+      e.append(h('p', 'pg-h', 'Start here'),
+        h('p', 'pg-p', 'Each spread is one spec campaign: the idea on the left, what is inside on the right.'),
+        h('p', 'pg-p', 'Turn pages with the arrows below, a swipe, or the arrow keys. Open any campaign to see the full plan, the prototype and the mockups.'),
+        h('p', 'pg-note', 'Independent spec campaigns. Concept work for portfolio purposes, not affiliated with or endorsed by any brand.'),
+        folio(idx));
+      return e;
+    }
+    function pgToc(idx){
+      const e = h('div', 'pg pg-paper');
+      e.append(h('p', 'pg-h', 'Contents'));
+      const ul = h('ul', 'toc');
+      list.forEach((c, i) => {
+        const li = h('li'), b = h('button', 'toc-row'); b.type = 'button';
+        b.append(h('span', 'toc-n', pad2(i)), h('span', 'toc-b', c.brand), h('span', 'toc-dots'), h('span', 'toc-t', typeName(c.type)));
+        b.addEventListener('click', () => goTo(campaignPos(i)));
+        li.append(b); ul.append(li);
+      });
+      e.append(ul, folio(idx));
+      return e;
+    }
+    function pgHero(c, i){
+      const e = h('div', 'pg pg-hero');
+      e.style.background = c.bg; e.style.color = c.ink;
+      const top = h('div', 'hero-top'); top.append(h('span', null, pad2(i)), h('span', null, typeName(c.type) + ' marketing'));
+      top.style.color = c.kc;
+      const t = h('div', 'hero-title', c.title); t.setAttribute('role', 'heading'); t.setAttribute('aria-level', '3');
+      t.style.setProperty('font-family', c.font, 'important'); t.style.fontStyle = c.fstyle; t.style.fontWeight = c.fweight;
+      t.style.textTransform = c.ftrans; t.style.letterSpacing = c.fls;
+      const foot = h('div', 'hero-foot'); foot.append(h('div', 'hero-brand', c.brand + (c.product ? ' · ' + c.product : '')), h('div', 'hero-spec', 'Spec campaign · concept work, not a client project'));
+      e.append(top, t, foot);
+      return e;
+    }
+    function pgDetail(c, i, idx){
+      const e = h('div', 'pg pg-detail');
+      const band = h('div', 'band'); band.style.background = c.bg; e.append(band);
+      e.append(h('p', 'dt-kicker', c.kicker), h('p', 'dt-desc', c.desc));
+      if(c.tags.length){ const ul = h('ul', 'dt-tags'); c.tags.forEach(t => ul.append(h('li', null, t))); e.append(ul); }
+      if(c.stats.length){ const d = h('div', 'dt-stats'); c.stats.forEach(s => { const x = h('div'); x.append(h('b', null, s.n), h('span', null, s.l)); d.append(x); }); e.append(d); }
+      const act = h('div', 'dt-actions');
+      const open = h('a', 'dt-open', 'Read the full campaign →'); open.href = '#' + c.id;
+      act.append(open);
+      if(c.tryHref){ const tr = h('a', 'dt-try', c.tryText); tr.href = c.tryHref; tr.target = '_blank'; tr.rel = 'noopener'; act.append(tr); }
+      e.append(act, folio(idx));
+      return e;
+    }
+    function pgClosing(idx){
+      const e = h('div', 'pg pg-paper');
+      e.append(h('p', 'pg-h', 'That’s the book.'),
+        h('p', 'pg-p', 'Every campaign in it is a spec idea, built to show how I think. If one of them sparked something, I would love to talk it through.'));
+      const b = h('div', 'cl-btns');
+      const a = h('a', null, 'Say hello →'); a.href = '#contact';
+      const back = h('button', null, 'Back to the cover'); back.type = 'button'; back.addEventListener('click', () => goTo(0));
+      b.append(a, back); e.append(b, folio(idx));
+      return e;
+    }
+    function buildPage(p, idx){
+      if(!p) return null;
+      if(p.k === 'cover') return pgCover(list.length);
+      if(p.k === 'intro') return pgIntro(idx);
+      if(p.k === 'toc') return pgToc(idx);
+      if(p.k === 'hero') return pgHero(list[p.i], p.i);
+      if(p.k === 'detail') return pgDetail(list[p.i], p.i, idx);
+      return pgClosing(idx);
+    }
+    function mkFace(side, p, idx){
+      const f = h('div', 'face ' + side);
+      const c = buildPage(p, idx);
+      if(c) f.append(c); else f.classList.add('blank');
+      return f;
+    }
+
+    function rebuild(startPos){
+      list = info.filter(c => filter === 'all' || c.type === filter);
+      single = mq.matches;
+      pagesArr = [{ k:'cover' }, { k:'intro' }, { k:'toc' }];
+      list.forEach((c, i) => { pagesArr.push({ k:'hero', i }); pagesArr.push({ k:'detail', i }); });
+      pagesArr.push({ k:'closing' });
+      book.querySelectorAll('.leaf').forEach(x => x.remove());
+      leaves = [];
+      const mk = (front, back) => { const lf = h('div', 'leaf'); lf.append(front, back); lf._f = false; return lf; };
+      if(single){ pagesArr.forEach((p, idx) => leaves.push(mk(mkFace('front', p, idx), mkFace('back', null)))); }
+      else { for(let j = 0; j < pagesArr.length; j += 2) leaves.push(mk(mkFace('front', pagesArr[j], j), mkFace('back', pagesArr[j + 1], j + 1))); }
+      L = leaves.length; maxPos = single ? L - 1 : L;
+      book.classList.toggle('single', single);
+      leaves.forEach(lf => book.append(lf));
+      setPos(Math.min(startPos || 0, maxPos), true);
+    }
+
+    function labelFor(){
+      const p = pagesArr[single ? pos : pos * 2];
+      if(!p || p.k === 'closing') return 'The end';
+      if(p.k === 'cover') return 'Cover';
+      if(p.k === 'intro') return 'Start here';
+      if(p.k === 'toc') return 'Contents';
+      return list[p.i].brand + ' · ' + (p.i + 1) + ' of ' + list.length;
+    }
+    function setPos(p, instant){
+      pos = Math.max(0, Math.min(maxPos, p));
+      if(instant) book.classList.add('no-anim');
+      leaves.forEach((lf, i) => {
+        const f = i < pos;
+        if(lf._f !== f){
+          lf._f = f; lf.classList.toggle('flipped', f);
+          if(!instant){ lf.classList.add('turning'); clearTimeout(lf._t); lf._t = setTimeout(() => lf.classList.remove('turning'), FLIP_MS + 80); }
+        }
+        lf.style.zIndex = f ? i + 1 : L - i;
+        const frontOn = i === pos, backOn = !single && i === pos - 1;
+        lf.firstChild.inert = !frontOn; lf.lastChild.inert = !backOn;
+        lf.firstChild.setAttribute('aria-hidden', frontOn ? 'false' : 'true'); lf.lastChild.setAttribute('aria-hidden', backOn ? 'false' : 'true');
+      });
+      book.classList.toggle('at-start', !single && pos === 0);
+      prevBtn.disabled = pos === 0; nextBtn.disabled = pos >= maxPos;
+      posEl.textContent = labelFor();
+      if(instant){ void book.offsetWidth; book.classList.remove('no-anim'); }
+    }
+    function goTo(target, instant){
+      target = Math.max(0, Math.min(maxPos, target));
+      if(walker){ clearInterval(walker); walker = null; }
+      if(instant){ setPos(target, true); return; }
+      if(target === pos) return;
+      const dir = target > pos ? 1 : -1;
+      setPos(pos + dir, false);
+      if(target !== pos){ walker = setInterval(() => { if(pos === target){ clearInterval(walker); walker = null; return; } setPos(pos + dir, false); }, 130); }
+    }
+    prevBtn.addEventListener('click', () => goTo(pos - 1));
+    nextBtn.addEventListener('click', () => goTo(pos + 1));
+    desk.querySelector('#bkToc').addEventListener('click', () => goTo(tocPos()));
+
+    // click a page to turn it (links and buttons keep working)
+    book.addEventListener('click', e => {
+      if(swiped){ swiped = false; return; }
+      if(e.target.closest('a, button')) return;
+      const f = e.target.closest('.face'); if(!f) return;
+      if(f.classList.contains('front')) goTo(pos + 1); else if(f.classList.contains('back')) goTo(pos - 1);
+    });
+    // swipe
+    let sx = 0, sy = 0, swiped = false, tracking = false;
+    book.addEventListener('pointerdown', e => { if(e.pointerType === 'mouse' && e.button !== 0) return; sx = e.clientX; sy = e.clientY; tracking = true; swiped = false; });
+    window.addEventListener('pointerup', e => {
+      if(!tracking) return; tracking = false;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if(Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4){ swiped = true; goTo(pos + (dx < 0 ? 1 : -1)); setTimeout(() => { swiped = false; }, 60); }
+    });
+    window.addEventListener('pointercancel', () => { tracking = false; });
+    // keyboard
+    document.addEventListener('keydown', e => {
+      if(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if(document.body.dataset.page !== 'work' || !work.classList.contains('mode-list')) return;
+      if(/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ''))) return;
+      if(e.key === 'ArrowRight') goTo(pos + 1); else if(e.key === 'ArrowLeft') goTo(pos - 1);
+    });
+    // switching between the two-page spread and the single page layout
+    const onMq = () => {
+      if(mq.matches === single) return;
+      const old = pos, wasSingle = single;
+      rebuild(wasSingle ? Math.ceil(old / 2) : old * 2);
+    };
+    if(mq.addEventListener) mq.addEventListener('change', onMq); else mq.addListener(onMq);
+
+    function jumpToCard(id){
+      let i = list.findIndex(c => c.id === id);
+      if(i < 0){ applyFilter('all', false); i = list.findIndex(c => c.id === id); }
+      if(i >= 0) goTo(campaignPos(i), true);
+    }
     const firstCard = cards[0];
-    firstCard.parentNode.insertBefore(grid, firstCard);
+    const grid = desk;
+    firstCard.parentNode.insertBefore(desk, firstCard);
 
     // Detail bar and prev/next
     const bar = document.createElement('div');
@@ -2266,18 +2576,17 @@
     dnav.innerHTML = '<a id="prevCard" href="#work"></a><a id="nextCard" href="#work"></a>';
     cards[cards.length - 1].after(dnav);
 
-    let filter = 'all';
     function visibleCards(){ return cards.filter(c => filter === 'all' || c.dataset.type === filter); }
 
     function applyFilter(f, scroll){
       filter = f;
-      let shown = 0;
-      tiles.forEach(t => { const ok = f === 'all' || t.dataset.type === f; t.hidden = !ok; if(ok) shown++; });
+      const shown = cards.filter(c => f === 'all' || c.dataset.type === f).length;
+      rebuild(single ? 2 : 1);
       btns.forEach(b => { const on = b.dataset.filter === f; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       countEl.textContent = f === 'all' ? 'Showing all ' + cards.length : 'Showing ' + shown + ' of ' + cards.length;
       if(scroll){
-        const top = document.getElementById('filterBar').getBoundingClientRect().top + window.scrollY - 70;
-        if(top < window.scrollY) window.scrollTo({ top: top, behavior: 'smooth' });
+        const r = book.getBoundingClientRect();
+        if(r.top < 70 || r.bottom > window.innerHeight) book.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
     btns.forEach(b => {
@@ -2290,6 +2599,7 @@
       cards.forEach(c => c.classList.toggle('is-open', c.id === id));
       if(!id){ work.classList.remove('mode-detail'); work.classList.add('mode-list'); document.title = 'Work — Sresha Rajesh'; return; }
       const card = document.getElementById(id);
+      jumpToCard(id);
       work.classList.remove('mode-list'); work.classList.add('mode-detail');
       card.classList.add('card-in');
       card.querySelectorAll('.case-stats .num').forEach(num => { if(!num.dataset.animated){ animateStat(num); num.dataset.animated = 'true'; } });
@@ -2306,6 +2616,7 @@
     };
     work.classList.add('mode-list');
     applyFilter('all', false);
+    goTo(0, true);
     if(window.__route) window.__route();
   })();
 
